@@ -1,0 +1,27 @@
+version: "3.8"
+services:
+  auth:
+    build: ./auth-service
+    ports:
+      - "4001:4001"
+
+  orders:
+    build: ./orders-service
+    ports:
+      - "4002:4002"
+    depends_on:
+      - auth
+      - rabbitmq
+
+  notifications:
+    build: ./notifications-service
+    ports:
+      - "4003:4003"
+    depends_on:
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"   # puerto AMQP
+      - "15672:15672" # UI de RabbitMQ (http://localhost:15672)
